@@ -1,5 +1,7 @@
 # Heliotrope
 
+**Play it: https://heliotrope-nine.vercel.app**
+
 **You don't play the plant. You play the sun.**
 
 A 3D pixel-art browser game about how plants really move. You carry the last spark of sunlight through sixteen dark ruins. Vines grow toward your light, or away from it, and everything they pass comes back to life.
