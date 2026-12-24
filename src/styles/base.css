@@ -1,0 +1,143 @@
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Jersey 15';
+  src: url('@fontsource/jersey-15/files/jersey-15-latin-400-normal.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --night: #0b1613;
+  --pine: #142a24;
+  --pine-light: #1e3d33;
+  --bone: #f6eed6;
+  --bone-dim: #a9bcae;
+  --petal: #ff8fb0;
+  --petal-light: #ffb3c9;
+  --petal-ink: #3a1026;
+  --leaf: #9be564;
+  --sun: #ffd666;
+  --heading-font: 'Jersey 10', 'Jersey 15', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--night);
+  color: var(--bone);
+  font:
+    21px/1.35 'Jersey 15',
+    'Trebuchet MS',
+    sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  line-height: 1;
+}
+
+h2 {
+  font-size: 54px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+img,
+canvas,
+.pollen-icons i {
+  image-rendering: pixelated;
+}
+
+#game {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  touch-action: none;
+}
+
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: var(--night);
+  pointer-events: none;
+  transition: opacity 0.38s;
+}
+
+#fade.is-clear {
+  opacity: 0;
+}
+
+.small {
+  color: var(--bone-dim);
+  font-size: 19px;
+}
+
+.pollen-icons {
+  display: flex;
+  gap: 3px;
+}
+
+.pollen-icons i {
+  width: 20px;
+  height: 20px;
+  background-size: 100%;
+  filter: grayscale(1) brightness(0.4);
+}
+
+.pollen-icons .is-collected {
+  filter: none;
+}
+
+@media (max-aspect-ratio: 21/20) {
+  h2 {
+    font-size: 44px;
+  }
+}
+
+@media (max-height: 520px) {
+  body {
+    font-size: 18px;
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+}

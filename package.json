@@ -1,0 +1,27 @@
+{
+  "name": "heliotrope",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A browser game where you are the sun and the plants grow toward your light.",
+  "scripts": {
+    "dev": "node build.js --serve",
+    "build": "node build.js",
+    "test": "node --test test/*.test.js",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource/jersey-10": "^5.3.1",
+    "@fontsource/jersey-15": "^5.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,0 +1,317 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 24px clamp(20px, 6vw, 96px);
+  pointer-events: none;
+}
+
+.screen button,
+.scroll-area,
+#settings-screen .column {
+  pointer-events: auto;
+}
+
+.column {
+  display: grid;
+  gap: 22px;
+  width: min(560px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  gap: 12px;
+}
+
+nav .is-primary {
+  grid-column: 1 / -1;
+  min-height: 62px;
+  font-size: 28px;
+}
+
+.lead {
+  font-size: clamp(25px, 2.6vw, 34px);
+  line-height: 1.2;
+}
+
+/* Title and ending */
+
+/* The column fits the title rather than the other way round, so no letter is ever cut off. */
+#title-screen .column {
+  width: fit-content;
+  max-width: 100%;
+}
+
+h1 {
+  color: var(--sun);
+  font-size: clamp(74px, min(11.4vw, 24vh), 176px);
+  line-height: 0.8;
+  text-shadow:
+    0 0.05em 0 #c8623c,
+    0 0.1em 0 #5a2a3a;
+}
+
+#ending-screen h2 {
+  color: var(--sun);
+  font-size: clamp(64px, 9vw, 120px);
+}
+
+#title-screen .lead,
+#ending-screen p,
+.chapter-heading {
+  text-shadow:
+    0 2px 0 var(--night),
+    0 0 6px var(--night),
+    0 0 6px var(--night);
+}
+
+/* Levels and field notes */
+
+.is-tall .column {
+  grid-template-rows: auto minmax(0, 1fr);
+  width: min(640px, 100%);
+  height: 100%;
+}
+
+.scroll-area {
+  overflow-y: auto;
+  padding: 4px 12px 24px 4px;
+  scrollbar-color: var(--pine-light) transparent;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+
+.chapter-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+
+.chapter-heading:first-child {
+  margin-top: 0;
+}
+
+.chapter-heading span {
+  color: var(--bone-dim);
+  font-size: 19px;
+}
+
+.level-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.level-card {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 5px;
+  height: 100%;
+  padding: 12px 6px 13px;
+  background: #142a24e8;
+  font-size: 19px;
+  line-height: 1.05;
+}
+
+.level-card img,
+.field-note img {
+  width: 48px;
+  height: 48px;
+}
+
+.level-card b {
+  color: var(--bone-dim);
+  font-weight: 400;
+}
+
+.level-name {
+  display: grid;
+  align-items: center;
+  min-height: 2.1em;
+}
+
+.level-card.is-unfinished img {
+  filter: grayscale(1) brightness(0.55);
+}
+
+.level-card:disabled img,
+.field-note.is-locked img {
+  filter: grayscale(1) brightness(0.3);
+}
+
+.field-note {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 16px;
+  margin-bottom: 10px;
+  padding: 14px 18px 16px;
+  background: #142a24e8;
+}
+
+.field-note img {
+  grid-row: span 2;
+}
+
+.field-note.is-locked {
+  color: var(--bone-dim);
+}
+
+/* Settings */
+
+#settings-screen.is-over-game {
+  z-index: 3;
+  background: #07100ee6;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+  max-width: 380px;
+}
+
+.options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 3px 20px;
+  font-size: 20px;
+}
+
+.controls dt {
+  color: var(--bone-dim);
+}
+
+body.is-touch .for-mouse,
+body:not(.is-touch) .for-touch {
+  display: none;
+}
+
+/* Upright and narrow windows: the planet sits above the menu. */
+@media (max-aspect-ratio: 21/20), (max-width: 760px) {
+  #title-screen,
+  #ending-screen {
+    align-items: end;
+    padding-bottom: 28px;
+  }
+
+  #title-screen .column {
+    gap: 14px;
+    width: 100%;
+  }
+
+  #title-screen nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #settings-screen .column {
+    gap: 14px;
+  }
+
+  .level-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Small upright phones */
+@media (max-aspect-ratio: 21/20) and (max-height: 640px) {
+  h1 {
+    font-size: 68px;
+  }
+
+  .lead {
+    font-size: 21px;
+  }
+
+  #title-screen,
+  #ending-screen {
+    padding-bottom: 14px;
+  }
+
+  #title-screen .column {
+    gap: 9px;
+  }
+
+  #title-screen nav {
+    gap: 8px;
+  }
+
+  #title-screen button {
+    padding: 8px 6px;
+    font-size: 20px;
+  }
+
+  #title-screen .is-primary {
+    min-height: 52px;
+    font-size: 25px;
+  }
+}
+
+/* Low, wide windows: two columns, so the list of controls still fits. */
+@media (min-aspect-ratio: 21/20) and (max-height: 640px) {
+  .options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+
+  #erase-button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Phones on their side */
+@media (max-height: 520px) {
+  .screen {
+    padding-block: 10px;
+  }
+
+  .column,
+  #title-screen .column {
+    gap: 9px;
+  }
+
+  h1 {
+    font-size: min(80px, 23vw);
+  }
+
+  .lead {
+    font-size: 21px;
+  }
+
+  #title-screen nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 470px;
+  }
+
+  #title-screen button {
+    padding: 6px;
+    font-size: 17px;
+  }
+
+  nav .is-primary,
+  #title-screen .is-primary {
+    min-height: 46px;
+    font-size: 22px;
+  }
+}

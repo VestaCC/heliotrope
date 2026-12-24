@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Heliotrope</title>
+    <meta
+      name="claude:search"
+      content="Heliotrope is a 3D pixel-art puzzle game about plants where the player is the sun. Vines grow toward, or away from, your light through sixteen dark ruins, plus a long climb. It looks like a glowing voxel diorama at night. Also known as: plant game, sun game, phototropism puzzle, vine growing game."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0b1613" />
+    <meta name="description" content="You don't play the plant. You play the sun." />
+    <!-- styles -->
+  </head>
+  <body>
+    <canvas id="game" aria-label="Heliotrope game view"></canvas>
+    <div id="fade"></div>
+
+    <div id="hud" hidden>
+      <div class="hud-top">
+        <button id="hud-pause" class="icon-button" aria-label="Pause">
+          <span class="pause-icon"></span>
+        </button>
+        <div id="hud-name"></div>
+        <div id="hud-pollen" aria-label="Pollen"></div>
+        <button id="hud-restart" class="icon-button" aria-label="Restart level">
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 12 12"
+            shape-rendering="crispEdges"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M3 1h5v1H3zM2 2h1v1H2zM1 3h1v5H1zM2 8h1v1H2zM3 9h5v1H3zM8 8h1v1H8zM9 6h1v2H9zM8 2h1v1H8zM10 0h1v5H6V4h3V3h1z"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="hud-bottom">
+        <div id="hud-sap"></div>
+        <p id="hud-hint" role="status"></p>
+      </div>
+      <button id="prune-button" class="hold-button">Prune</button>
+      <button id="blaze-button" class="hold-button">Blaze</button>
+    </div>
+
+    <main>
+      <section id="title-screen" class="screen" data-screen="title">
+        <div class="column">
+          <h1>Heliotrope</h1>
+          <p class="lead">You don't play the plant.<br />You play the sun.</p>
+          <nav>
+            <button id="play-button" class="is-primary">Start growing</button>
+            <button id="levels-button">Levels</button>
+            <button id="climb-button">The Climb</button>
+            <button id="notes-button">Field notes</button>
+            <button id="settings-button">Settings</button>
+          </nav>
+          <p id="title-stats" class="small"></p>
+        </div>
+      </section>
+
+      <section class="screen is-tall" data-screen="levels" hidden>
+        <div class="column">
+          <header>
+            <button class="back-button">Back</button>
+            <h2>Levels</h2>
+          </header>
+          <div id="level-list" class="scroll-area"></div>
+        </div>
+      </section>
+
+      <section class="screen is-tall" data-screen="notes" hidden>
+        <div class="column">
+          <header>
+            <button class="back-button">Back</button>
+            <h2>Field notes</h2>
+          </header>
+          <div id="note-list" class="scroll-area"></div>
+        </div>
+      </section>
+
+      <section id="settings-screen" class="screen" data-screen="settings" hidden>
+        <div class="column">
+          <header>
+            <button class="back-button">Back</button>
+            <h2>Settings</h2>
+          </header>
+          <div class="options">
+            <button role="switch" id="music-switch">Music</button>
+            <button role="switch" id="effects-switch">Sound effects</button>
+            <button role="switch" id="shake-switch">Screen shake</button>
+            <button id="fullscreen-button">Fullscreen</button>
+            <button id="erase-button">Erase progress</button>
+          </div>
+          <dl class="controls for-touch">
+            <dt>Move the sun</dt>
+            <dd>Drag anywhere</dd>
+            <dt>Blaze</dt>
+            <dd>Hold the Blaze button</dd>
+            <dt>Prune</dt>
+            <dd>Hold the Prune button</dd>
+          </dl>
+          <dl class="controls for-mouse">
+            <dt>Move the sun</dt>
+            <dd>Mouse, arrow keys or WASD</dd>
+            <dt>Blaze</dt>
+            <dd>Hold left button or Space</dd>
+            <dt>Prune</dt>
+            <dd>Hold right button or Shift</dd>
+            <dt>Restart</dt>
+            <dd>R</dd>
+            <dt>Pause</dt>
+            <dd>Esc or P</dd>
+            <dt>Mute</dt>
+            <dd>M</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="dialog" data-screen="pause" role="dialog" aria-label="Paused" hidden>
+        <div class="panel">
+          <h2>Paused</h2>
+          <p id="pause-hint"></p>
+          <button id="resume-button" class="is-primary">Keep growing</button>
+          <button id="restart-button">Restart</button>
+          <button id="skip-button">Skip this level</button>
+          <button id="pause-settings-button">Settings</button>
+          <button id="leave-button">Leave</button>
+        </div>
+      </section>
+
+      <section
+        class="dialog is-low"
+        data-screen="win"
+        role="dialog"
+        aria-label="Level complete"
+        hidden
+      >
+        <div class="panel">
+          <div class="win-heading">
+            <h2 id="win-name"></h2>
+            <div id="win-pollen"></div>
+          </div>
+          <p id="win-time" class="small"></p>
+          <div class="fact">
+            <h3 id="win-fact-title"></h3>
+            <p id="win-fact"></p>
+          </div>
+          <div class="button-row">
+            <button id="win-next" class="is-primary">Next level</button>
+            <button id="win-replay">Replay</button>
+            <button id="win-levels">Levels</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dialog" data-screen="climb-over" role="dialog" aria-label="Climb over" hidden>
+        <div class="panel">
+          <h2 id="climb-title">Frozen</h2>
+          <p id="climb-score"></p>
+          <p id="climb-detail" class="small"></p>
+          <div class="button-row">
+            <button id="climb-again" class="is-primary">Climb again</button>
+            <button id="climb-leave">Leave</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="ending-screen" class="screen" data-screen="ending" hidden>
+        <div class="column">
+          <h2>It's morning.</h2>
+          <p class="lead">
+            Sixteen ruins, all in flower. You never touched a single leaf. You only showed up, and
+            they did the rest.
+          </p>
+          <p id="ending-stats"></p>
+          <nav><button id="ending-done" class="is-primary">Back to the garden</button></nav>
+        </div>
+      </section>
+    </main>
+
+    <div id="no-webgl" class="dialog" hidden>
+      <div class="panel">
+        <h2>No 3D here</h2>
+        <p>
+          Heliotrope needs WebGL, and this browser has it turned off. Try a current version of
+          Chrome, Edge, Firefox or Safari, with hardware acceleration on.
+        </p>
+      </div>
+    </div>
+    <noscript>Heliotrope needs JavaScript.</noscript>
+    <!-- script -->
+  </body>
+</html>

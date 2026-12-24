@@ -1,0 +1,91 @@
+button {
+  min-height: 48px;
+  padding: 13px 20px 14px;
+  border: 0;
+  background: var(--pine-light);
+  box-shadow: inset 0 -5px 0 #0004;
+  color: var(--bone);
+  font: inherit;
+  font-size: 23px;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  /* Corners cut in steps of three pixels. */
+  clip-path: polygon(
+    0 6px,
+    3px 6px,
+    3px 3px,
+    6px 3px,
+    6px 0,
+    calc(100% - 6px) 0,
+    calc(100% - 6px) 3px,
+    calc(100% - 3px) 3px,
+    calc(100% - 3px) 6px,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 6px),
+    calc(100% - 3px) calc(100% - 3px),
+    calc(100% - 6px) calc(100% - 3px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    6px calc(100% - 3px),
+    3px calc(100% - 3px),
+    3px calc(100% - 6px),
+    0 calc(100% - 6px)
+  );
+}
+
+button:hover {
+  background: #2a5446;
+}
+
+button:active {
+  box-shadow: inset 0 4px 0 #0004;
+}
+
+button:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 4px var(--sun);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.is-primary {
+  background: var(--petal);
+  color: var(--petal-ink);
+}
+
+button.is-primary:hover {
+  background: var(--petal-light);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button-row .is-primary {
+  flex: 1 1 170px;
+}
+
+[role='switch']::after {
+  content: 'Off';
+  color: var(--bone-dim);
+}
+
+[role='switch'][aria-checked='true']::after {
+  content: 'On';
+  color: var(--leaf);
+}
+
+@media (max-height: 520px) {
+  button {
+    min-height: 44px;
+    padding: 8px 14px 9px;
+    font-size: 20px;
+  }
+}
